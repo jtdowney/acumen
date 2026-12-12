@@ -15,9 +15,9 @@ import support/fixtures
 import unitest
 
 pub fn main() -> Nil {
-  unitest.run(
-    unitest.Options(..unitest.default_options(), ignored_tags: ["integration"]),
-  )
+  unitest.defaults()
+  |> unitest.ignored_tags(["integration"])
+  |> unitest.run
 }
 
 pub fn version_matches_gleam_toml_test() {
